@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/firstFragment">
+
+    <!-- ПЕРВЫЙ ФРАГМЕНТ - стартовая точка -->
+    <fragment
+        android:id="@+id/firstFragment"
+        android:name="com.example.navigationexample.FirstFragment"
+        android:label="Первый экран"
+        tools:layout="@layout/fragment_first">
+
+        <!-- ACTION для перехода -->
+        <action
+            android:id="@+id/action_firstFragment_to_secondFragment"
+            app:destination="@id/secondFragment" />
+    </fragment>
+
+    <!-- ВТОРОЙ ФРАГМЕНТ -->
+    <fragment
+        android:id="@+id/secondFragment"
+        android:name="com.example.navigationexample.SecondFragment"
+        android:label="Второй экран"
+        tools:layout="@layout/fragment_second">
+
+        <!-- ARGUMENT для приема данных -->
+        <argument
+            android:name="message"
+            app:argType="string"
+            android:defaultValue="Сообщение не передано" />
+    </fragment>
+
+</navigation>
